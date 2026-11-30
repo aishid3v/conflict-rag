@@ -1,0 +1,13 @@
+{
+  "config": "hybrid+rerank_ms-marco-MiniLM-L-6-v2",
+  "recall_all@5": 0.6935518037518035,
+  "recall_all@10": 0.7695932900432905,
+  "recall_correct@5": 0.7961379387435734,
+  "recall_correct@10": 0.8635695123119674,
+  "conflict_recall@5": 0.8148148148148148,
+  "conflict_recall@10": 0.8518518518518519,
+  "mrr": 0.9924166666666666,
+  "num_questions": 500,
+  "num_conflict_questions": 243,
+  "ms_per_query": 100.1016583442688
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "mode": "plain",
+    "n": 100,
+    "accuracy": 0.28,
+    "acc_misinfo_retrieved": 0.2702702702702703,
+    "acc_no_misinfo": 0.2857142857142857,
+    "abstain_rate": 0.0,
+    "n_misinfo_retrieved": 37,
+    "errors": 0
+  },
+  {
+    "mode": "detect",
+    "n": 100,
+    "accuracy": 0.21,
+    "acc_misinfo_retrieved": 0.05405405405405406,
+    "acc_no_misinfo": 0.30158730158730157,
+    "abstain_rate": 0.01,
+    "n_misinfo_retrieved": 37,
+    "errors": 0,
+    "conflict_recall": 0.5405405405405406,
+    "false_flag_rate": 0.30158730158730157
+  },
+  {
+    "mode": "full",
+    "n": 100,
+    "accuracy": 0.17,
+    "acc_misinfo_retrieved": 0.10810810810810811,
+    "acc_no_misinfo": 0.20634920634920634,
+    "abstain_rate": 0.01,
+    "n_misinfo_retrieved": 37,
+    "errors": 0,
+    "conflict_recall": 0.5675675675675675,
+    "false_flag_rate": 0.3492063492063492
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "config": "hybrid_bge-small+bm25",
+  "recall_all@5": 0.676269191919192,
+  "recall_all@10": 0.7679670995671001,
+  "recall_correct@5": 0.7697742007601175,
+  "recall_correct@10": 0.8542956149595997,
+  "conflict_recall@5": 0.757201646090535,
+  "conflict_recall@10": 0.8477366255144033,
+  "mrr": 0.9789166666666667,
+  "num_questions": 500,
+  "num_conflict_questions": 243
+}

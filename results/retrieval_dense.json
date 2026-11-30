@@ -1,0 +1,12 @@
+{
+  "config": "dense_bge-small",
+  "recall_all@5": 0.6530573593073593,
+  "recall_all@10": 0.7439488455988457,
+  "recall_correct@5": 0.7487688032959673,
+  "recall_correct@10": 0.829475264284118,
+  "conflict_recall@5": 0.7695473251028807,
+  "conflict_recall@10": 0.8271604938271605,
+  "mrr": 0.9734714285714287,
+  "num_questions": 500,
+  "num_conflict_questions": 243
+}
