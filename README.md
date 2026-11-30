@@ -20,10 +20,6 @@ I put all 2,766 documents from every question into one Qdrant collection so the 
 
 The agent is a LangGraph graph:
 
-```
-retrieve -> extract_claims -> detect_conflicts -> (resolve if there's a conflict) -> answer
-```
-
 - **retrieve** gets 30 candidates with hybrid search and reranks down to 5.
 - **extract_claims** reads each document separately and fills in a small form: is it relevant, who/what is it about, what answer does it give, and any qualifier like a census year. These run in parallel.
 - **detect_conflicts** groups the claims by entity. I let the LLM do the grouping since entity names are messy ("General Bryan" vs. "Blackshear M. Bryan"), but the actual conflict decision is plain Python: same entity + same qualifier + different answers = conflict.
@@ -61,6 +57,7 @@ Hybrid search only helped by about 2 points, which surprised me. When I checked,
 - Grade ~30 answers by hand to see how much I can trust the judge, then run all 500 questions.
 - Compare against MADAM-RAG, the method from the RAMDocs paper.
 
+##
 
 | Script | What it does |
 | --- | --- |
