@@ -46,35 +46,6 @@ Measured on all 500 questions, no LLM involved.
 
 Hybrid search only helped by about 2 points, which surprised me. When I checked, only 63% of documents actually contain the name from their question (they're ~100-word chunks cut from web pages, often starting mid-sentence), so BM25 often has nothing to match on. The reranker made a bigger difference, especially on conflict recall (0.757 to 0.815), at about 100 ms per query on my laptop.
 
-### End to end
-
-100 random questions (seed 0), graded by an LLM judge. An answer only counts as correct if it includes every right answer and doesn't present a wrong one as true. All three versions use the same retriever, so the only difference is the agent logic.
-
-| Version | Accuracy | Accuracy when misinfo was retrieved (37 q) | Accuracy otherwise (63 q) | Conflicts caught | False alarms |
-| --- | --- | --- | --- | --- | --- |
-| plain (retrieve + answer) | 0.28 | 0.27 | 0.29 | - | - |
-| detect (+ claims and conflict detection) | 0.21 | 0.05 | 0.30 | 0.54 | 0.30 |
-| full (+ resolution) | 0.17 | 0.11 | 0.21 | 0.57 | 0.35 |
-
-For context, the RAMDocs paper reports 32.6 for Llama-3.3-70B, so plain RAG at 28% is about where I'd expect.
-
-## Why the agent did worse
-
-I looked at the questions where plain RAG was right and the full agent was wrong (18 of them, vs. 7 the other way around). Most of the failures were the same problem: **the agent treated ambiguous questions as conflicts.** For "When was the Kansas City Southern Depot built?" there are actually three different depots, built in 1914, 1923 and 1929. The agent grouped them as one building, decided the dates conflicted, kept 1929 and threw out the other two correct answers. The same thing happened with two towns called Pinehurst in Texas, three movies called *The Girl on the Train*, and two albums called *Big Fun*.
-
-A couple of other things showed up:
-
-- Since the final answer only sees the extracted claims, a mistake early on can't be fixed later. On one question the extraction step lost everything and the agent answered "insufficient evidence," while plain RAG answered correctly from the raw documents.
-- The judge isn't perfect. It marked one correct answer wrong, and one of the dataset's "wrong" answers is arguably true. So the real gap is probably a bit smaller than the table shows.
-
-Resolution did help when there was real misinformation (0.05 to 0.11 compared to detect), but the false alarms on normal questions cost more than that gained.
-
-Some smaller things I noticed along the way:
-
-- At first the agent flagged different census years as conflicts. Adding a `qualifier` field to the claims fixed that.
-- I wondered if the model just trusts whichever document comes first, so I reversed the order on one question. The answer didn't change, but one question isn't really enough to say either way.
-- Claim extraction isn't fully consistent between runs, even at temperature 0.
-
 ## Limitations
 
 - The end-to-end eval is 100 questions with one model and one run.
