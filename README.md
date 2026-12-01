@@ -1,10 +1,10 @@
 # conflict-rag
 
-I built a RAG agent that tries to determine when its sources disagree. Most RAG systems just pass whatever they retrieve to the LLM and hope for the best, so if one of the documents has the wrong fact, the model often repeats it. I wanted to see if an agent could pull out each document's claims, catch contradictions, and decide which source to trust.
+I built a RAG agent that tries to determine when its sources disagree. Most RAG systems just pass whatever they retrieve into the LLM, repeating facts even if a document contains wrong info. I wanted to see if an agent could pull out each document's claims, catch contradictions, and decide which source to trust.
 
-I tested it on RAMDocs, a dataset of 500 questions where each question comes with a mix of correct documents, documents with a fact deliberately swapped out, and irrelevant ones.
+I tested it on RAMDocs (500-Q dataset where each question comes with correct documents, misinfo documents, and irrelevant documents.
 
-Retrieval improvements worked well, but the conflict-detection agent ended up less accurate than plain RAG. I dug into why, and most of it comes down to the agent confusing "two things with the same name" with "two sources disagreeing." More on that below.
+Retrieval improvements worked well, but the conflict-detection agent ended up less accurate than plain RAG. After analyzing why, most of it comes down to the agent confusing "two things with the same name" with "two sources disagreeing." More on that below.
 
 ## Made with:
 
@@ -38,7 +38,7 @@ Measured on all 500 questions, no LLM involved.
 | Hybrid | 0.676 | 0.768 | 0.770 | 0.757 | 0.979 |
 | Hybrid + rerank | 0.694 | 0.770 | 0.796 | 0.815 | 0.992 |
 
-"Conflict recall" is a metric I added: out of the 243 questions that have misinformation, how often do the top 5 results include both a correct and a misinfo document? If the retriever only finds one side, there's no way for the agent to notice a conflict, so this felt like the number that mattered most for this project.
+"Conflict recall" is a metric I added: out of the 243 questions that have misinformation, how often do the top 5 results include both a correct and a misinfo document? If the retriever only finds one side, there's no way for the agent to notice a conflict.
 
 Hybrid search only helped by about 2 points, which surprised me. When I checked, only 63% of documents actually contain the name from their question (they're ~100-word chunks cut from web pages, often starting mid-sentence), so BM25 often has nothing to match on. The reranker made a bigger difference, especially on conflict recall (0.757 to 0.815), at about 100 ms per query on my laptop.
 
